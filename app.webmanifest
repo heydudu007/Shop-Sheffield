@@ -1,0 +1,1 @@
+{"name": "Sheffield Shop", "short_name": "Sheffield Shop", "start_url": "./", "scope": "./", "display": "standalone", "theme_color": "#238C51", "background_color": "#FFFFFF", "icons": [{"src": "trolley-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "trolley-512.png", "sizes": "512x512", "type": "image/png"}]}

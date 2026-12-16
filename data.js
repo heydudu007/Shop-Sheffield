@@ -1,0 +1,100 @@
+const responseCount = 39
+const survey = [
+ ['Shop here most often',10,3,1,14,4,5,1,1,0],
+ ['Most affordable',4,0,0,15,19,0,0,0,0],
+ ['Best quality',5,2,31,0,0,1,0,0,0],
+ ['Widest range',16,4,6,5,5,1,0,1,1]
+]
+const brands = [
+ ['Tesco','T','#075599','www.tesco.com/store-locator/sheffield'],
+ ['Sainsbury’s','S','#c35600','stores.sainsburys.co.uk'],
+ ['M&S','M&S','#252927','www.marksandspencer.com/store-listing'],
+ ['Lidl','L','#ffde4a','www.lidl.co.uk/s/en-GB/store-finder/sheffield/'],
+ ['Aldi','A','#214786','www.aldi.co.uk/store-finder'],
+ ['Morrisons','M','#11634c','www.morrisons.com/storefinder/'],
+ ['Co-op','co','#007d9c','www.coop.co.uk/store-finder'],
+ ['Asda','A','#42751d','storelocator.asda.com/yorkshire-%26-humber/sheffield'],
+ ['Waitrose & Partners','W','#537327','www.waitrose.com/find-a-store/sheffield']
+]
+const campus={lat:53.3854,lon:-1.4739}
+const starter=[
+ [3,'High Street','S1 1QH',53.3824,-1.4652],
+ [1,'Division Street','S1 4GE',53.3794,-1.4739,'Local'],
+ [4,'St Mary’s Gate','S2 4QA',53.3709,-1.4791],
+ [2,'Fargate','',53.3812,-1.4693],
+ [6,'Broad Lane','S1 4FA',53.3828,-1.4773],
+ [5,'St Mary’s Road','S1 4RU',53.3728,-1.4682,'Daily'],
+ [0,'139 West Street','S1 4EW',53.3808,-1.477,'Express'],
+ [0,'17 Church Street','S1 2GJ',53.3826,-1.4712,'Express'],
+ [0,'42–46 Fargate','S1 2HE',53.3808,-1.4698,'Express'],
+ [0,'17 Eyre Lane','S1 2NP',53.377,-1.4677,'Express'],
+ [0,'39 Wellington Street','S1 4HF',53.378,-1.475,'Express'],
+ [0,'55 Edward Street','S3 7BY',53.3849,-1.4786,'Express'],
+ [0,'1 Savile Street','S4 7UD',53.3908,-1.456,'Extra'],
+ [0,'407 Herries Road','S5 7HF',53.414,-1.487,'Superstore'],
+ [0,'44 High Street, Beighton','S20 1EA',53.346,-1.335,'Express'],
+ [0,'50 Montgomery Terrace Road','S6 3BU',53.3906,-1.484,'Superstore'],
+ [0,'8 Berkeley Precinct, Ecclesall Road','S11 8PN',53.367,-1.498,'Superstore'],
+ [0,'Abbeydale Drive','S7 2QB',53.339,-1.508,'Superstore'],
+ [0,'Burncross Road, Chapeltown','S35 1SA',53.462,-1.469,'Esso Express'],
+ [0,'Central Quay, Kelham Island','S3 8RA',53.3895,-1.471,'Express'],
+ [0,'Fulwood Road','S10 3QA',53.367,-1.539,'Esso Express'],
+ [0,'Manchester Road, Crosspool','S10 5DS',53.381,-1.519,'Express'],
+ [0,'Sharrow Lane','S11 8AN',53.367,-1.483,'Express'],
+ [0,'Broadfield Road','S7 1FS',53.36,-1.482,'Express'],
+ [0,'Dykes Hall Road','S6 4EX',53.405,-1.507,'Express'],
+ [0,'Birley Road','S12 4WG',53.342,-1.399,'Express'],
+ [0,'288 Abbeydale Road South','S17 3LP',53.324,-1.52,'Express'],
+ [0,'Clan House, Broomhill','S10 1BP',53.378,-1.502,'Express'],
+ [0,'Barnsley Road','S5 7AE',53.413,-1.462,'Express'],
+ [7,'405 Queens Road','S2 4DR',53.364,-1.467],
+ [7,'98 Catchbar Lane','S6 1TA',53.41,-1.505],
+ [7,'Beighton Road East','S20 7AB',53.344,-1.35],
+ [7,'Chaucer Road','S5 8NH',53.427,-1.49],
+ [7,'Handsworth Road','S13 9LR',53.376,-1.396,'Supercentre'],
+ [7,'158 Ecclesall Road','S11 8JD',53.371,-1.485,'Express'],
+ [7,'Craven Street','S3 7EZ',53.385,-1.486,'Express'],
+ [7,'1 Market Street, Chapeltown','S35 2UW',53.462,-1.466],
+ [7,'320 Handsworth Road','S13 9BX',53.373,-1.39,'Express'],
+ [7,'340 Prince of Wales Road','S9 4EL',53.379,-1.42,'Express'],
+ [7,'978 City Road','S12 2AB',53.358,-1.426],
+ [6,'196–198 Crookes','S10 1TG',53.389,-1.509],
+ [6,'2 Clarkson Street','S10 2TQ',53.38,-1.492],
+ [6,'849 Ecclesall Road','S11 8SD',53.364,-1.505],
+ [2,'Ecclesall Road','S11 8JD',53.371,-1.486,'Simply Food'],
+ [2,'Meadowhall','',53.414,-1.411],
+ [1,'76 The Moor','S1 4PA',53.3755,-1.4737,'Superstore'],
+ [1,'52–54 Arundel Gate','S1 2PT',53.379,-1.466,'Local'],
+ [1,'9 Machon Bank Road','S7 1PE',53.36,-1.492,'Local'],
+ [5,'228–232 Fulwood Road','S10 3BB',53.377,-1.503],
+ [5,'299 The Common','S35 9AE',53.442,-1.465],
+ [5,'1 Oxclose Park Road North','S20 8GN',53.325,-1.352],
+ [5,'699 Penistone Road','S6 2GY',53.4,-1.494],
+ [5,'84–130 Meadowhead','S8 7UE',53.329,-1.476],
+ [4,'183 Archer Road','S8 0JX',53.346,-1.49],
+ [4,'232 Handsworth Road','S13 9BS',53.375,-1.395],
+ [4,'Drakehouse Way','S20 7HT',53.344,-1.358],
+ [4,'Fox Valley Way','S36 2AD',53.482,-1.591],
+ [4,'Saw Works Way','S6 1DR',53.416,-1.509],
+ [3,'Chesterfield Road','S8 0TW',53.352,-1.477],
+ [3,'Alison Crescent','S2 1AS',53.37,-1.419],
+ [3,'20 Stannington Road','S6 5FL',53.398,-1.515],
+ [3,'Catley Road','S9 5JA',53.388,-1.411],
+ [3,'170 Halifax Road','S6 1LH',53.423,-1.505],
+ [3,'Lane End','S35 3XU',53.457,-1.466],
+ [3,'Manchester Road','S36 1DJ',53.48,-1.59],
+ [8,'Ecclesall Road','S11 8HY',53.372896,-1.480214]
+]
+const directory=[
+ ['Mon–Sat 07:00–21:00 · Sun 10:00–16:00','Pick up lunch in the city centre or browse the rotating food offers. This branch lists sushi and organic groceries.','Free Wi-Fi · Lidl Plus','www.lidl.co.uk/s/en-GB/store-finder/sheffield/high-street/'],
+ ['Daily 07:00–23:00','Choose a meal deal, pick up a bakery item or get a coffee to go.','Bakery · Costa Express · Self-checkout','stores.sainsburys.co.uk/4242/sheffield-division-street-local'],
+ ['Mon–Sat 08:00–22:00 · Sun 11:00–17:00','A weekly-shop option for fresh produce and cupboard staples.','Specialbuys · Flowers','www.aldi.co.uk/store-finder/l/sheffield/st-mary-s-gate/c874'],
+ ['','Combine a food shop with a visit to the Fargate department store.','Food department · City centre','www.marksandspencer.com/stores/fargate-sheffield-2639'],
+ ['Daily 07:00–22:00','Stop for coffee and something from the bakery between classes.','Parcel services · Soft plastics recycling','www.coop.co.uk/store-finder/S1-4FA/broad-lane'],
+ ['','A small convenience branch on the south side of the centre.','Top-up shopping']
+]
+function branch([brand,area,code,lat,lon,format],id){
+ const [title,mark,colour,site]=brands[brand]
+ return {brand,area,code,lat,lon,id,mark,colour,site,name:[title,format].filter(Boolean).join(' ')}
+}
+const stores=starter.map(branch)
