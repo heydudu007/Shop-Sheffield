@@ -1,9 +1,9 @@
-const responseCount = 39
+const responseCount = 50
 const survey = [
- ['Shop here most often',10,3,1,14,4,5,1,1,0],
- ['Most affordable',4,0,0,15,19,0,0,0,0],
- ['Best quality',5,2,31,0,0,1,0,0,0],
- ['Widest range',16,4,6,5,5,1,0,1,1]
+ ['Shop here most often',14,5,4,14,4,5,1,1,2],
+ ['Most affordable',8,1,1,16,22,0,0,0,0],
+ ['Best quality',6,2,39,0,0,1,0,0,1],
+ ['Widest range',17,7,12,5,5,1,0,1,1]
 ]
 const brands = [
  ['Tesco','T','#075599','www.tesco.com/store-locator/sheffield'],

@@ -85,8 +85,8 @@ function details(b){
  <div class="body"><h2>${b.name}</h2>${escapeText(address)}
  <p><small>${km(b)} from ${origin===campus?'USIC':'your location'}${origin===campus?'':' · '+walkTime(b)} · approximate straight line</small></p>
  <div class="links"><a target="_blank" rel="noopener" href="${directions}">Directions</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${place}">Photos &amp; reviews</a></div>
- <h3>Brand survey <span class="demo">In progress</span></h3>
- <small>${brands[b.brand][0]} · All branches · 16 Dec 2026</small>${chart}
+ <h3>Brand survey</h3>
+ <small>${brands[b.brand][0]} · All branches · 17 Dec 2026</small>${chart}
  ${summary?`<h3>Shopping here</h3><p>${summary}</p><small>${features}</small>`:''}
  <h3>Opening hours</h3><p>${escapeText(hours||b.hours||'Check the listing for current hours.')}</p>
  <a target="_blank" rel="noopener" href="https://${url||b.site}">Retailer listing &amp; holiday hours</a></div>`
